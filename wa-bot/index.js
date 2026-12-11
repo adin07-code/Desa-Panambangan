@@ -85,7 +85,7 @@ _Ketik perintah di atas untuk menggunakan fitur bot._`;
     else if (text === '!jadwal' || text === 'jadwal') {
         await message.reply('⏳ Sedang menarik jadwal dari website...');
         try {
-            const res = await fetch(`https://desa-panambangan.vercel.app/api/piket?t=${new Date().getTime()}`);
+            const res = await fetch(`https://desa-panambangan.id/api/piket?t=${new Date().getTime()}`);
             if (!res.ok) throw new Error('Gagal memuat API');
             
             const result = await res.json();
@@ -114,7 +114,7 @@ _Ketik perintah di atas untuk menggunakan fitur bot._`;
             });
 
             if (!todaySchedule) {
-                await message.reply(`📅 *Jadwal Piket KKM 14*\n\nBelum ada jadwal untuk hari ini di sistem.\nCek selengkapnya di: https://desa-panambangan.vercel.app/piket`);
+                await message.reply(`📅 *Jadwal Piket KKM 14*\n\nBelum ada jadwal untuk hari ini di sistem.\nCek selengkapnya di: https://desa-panambangan.id/piket`);
                 return;
             }
 
@@ -138,11 +138,11 @@ _Ketik perintah di atas untuk menggunakan fitur bot._`;
             reply += `- Siang: ${todaySchedule.menuSiang || '-'}\n`;
             reply += `- Malam: ${todaySchedule.menuSore || '-'}\n`;
             
-            reply += `\n_Cek selengkapnya: https://desa-panambangan.vercel.app/piket_`;
+            reply += `\n_Cek selengkapnya: https://desa-panambangan.id/piket_`;
             
             await message.reply(reply);
         } catch (e) {
-            await message.reply('❌ Terjadi kesalahan saat menarik jadwal dari website.\n\nSilakan cek manual: https://desa-panambangan.vercel.app/piket');
+            await message.reply('❌ Terjadi kesalahan saat menarik jadwal dari website.\n\nSilakan cek manual: https://desa-panambangan.id/piket');
             console.error(e);
         }
     }
@@ -151,7 +151,7 @@ _Ketik perintah di atas untuk menggunakan fitur bot._`;
     else if (text === '!absensi' || text === 'absensi') {
         await message.reply('⏳ Sedang memuat data absensi hari ini...');
         try {
-            const res = await fetch(`https://desa-panambangan.vercel.app/api/absensi?t=${new Date().getTime()}`);
+            const res = await fetch(`https://desa-panambangan.id/api/absensi?t=${new Date().getTime()}`);
             if (!res.ok) throw new Error('Gagal memuat API');
             
             const result = await res.json();
@@ -176,11 +176,11 @@ _Ketik perintah di atas untuk menggunakan fitur bot._`;
             reply += '_(Contoh: !daftar budi@gmail.com - Budi - 12345 - Teknik Informatika)_\n\n';
             reply += '2️⃣ Jika sudah terdaftar, ketik perintah:\n';
             reply += '*!hadir*\n\n';
-            reply += '_Isi absen manual:_ https://desa-panambangan.vercel.app/absensi';
+            reply += '_Isi absen manual:_ https://desa-panambangan.id/absensi';
 
             await message.reply(reply);
         } catch (e) {
-            await message.reply('❌ Terjadi kesalahan saat menarik data.\n\n_Isi absen manual melalui website:_ https://desa-panambangan.vercel.app/absensi');
+            await message.reply('❌ Terjadi kesalahan saat menarik data.\n\n_Isi absen manual melalui website:_ https://desa-panambangan.id/absensi');
             console.error(e);
         }
     }
@@ -199,7 +199,7 @@ _Ketik perintah di atas untuk menggunakan fitur bot._`;
     else if (text === '!keuangan' || text === 'keuangan' || text === '!pengeluaran' || text === 'pengeluaran' || text === '!inputkeuangan') {
         await message.reply('⏳ Sedang memuat rekapan laporan keuangan...');
         try {
-            const res = await fetch(`https://desa-panambangan.vercel.app/api/keuangan?t=${new Date().getTime()}`);
+            const res = await fetch(`https://desa-panambangan.id/api/keuangan?t=${new Date().getTime()}`);
             if (!res.ok) throw new Error('Gagal memuat API');
             
             const result = await res.json();
@@ -263,12 +263,12 @@ _Ketik perintah di atas untuk menggunakan fitur bot._`;
                 reply += `_Belum ada data pengeluaran hari ini._\n\n`;
             }
             
-            reply += `\n📝 *CATAT PENGELUARAN BARU:*\n👉 https://desa-panambangan.vercel.app/input-keuangan\n\n`;
-            reply += `_Cek rincian buku kas selengkapnya:_\nhttps://desa-panambangan.vercel.app/laporan-keuangan`;
+            reply += `\n📝 *CATAT PENGELUARAN BARU:*\n👉 https://desa-panambangan.id/input-keuangan\n\n`;
+            reply += `_Cek rincian buku kas selengkapnya:_\nhttps://desa-panambangan.id/laporan-keuangan`;
             
             await message.reply(reply);
         } catch (e) {
-            await message.reply('❌ Terjadi kesalahan saat menarik data keuangan.\n\n_Cek manual di website:_ https://desa-panambangan.vercel.app/laporan-keuangan');
+            await message.reply('❌ Terjadi kesalahan saat menarik data keuangan.\n\n_Cek manual di website:_ https://desa-panambangan.id/laporan-keuangan');
             console.error(e);
         }
     }
@@ -567,7 +567,7 @@ Kas : (KKM / Pribadi)
             await message.reply('⏳ Sedang mengecek status absensi...');
             
             // Cek apakah sudah absen hari ini
-            const checkRes = await fetch(`https://desa-panambangan.vercel.app/api/absensi?t=${new Date().getTime()}`);
+            const checkRes = await fetch(`https://desa-panambangan.id/api/absensi?t=${new Date().getTime()}`);
             if (checkRes.ok) {
                 const checkResult = await checkRes.json();
                 const absensiData = checkResult.data || [];

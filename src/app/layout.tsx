@@ -53,7 +53,7 @@ export default function RootLayout({
               "@type": "WebSite",
               "name": "Desa Panambangan",
               "alternateName": "Portal Desa Panambangan",
-              "url": "https://desa-panambangan.vercel.app/"
+              "url": "https://desa-panambangan.id/"
             })
           }}
         />

@@ -1,8 +1,7 @@
 import { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Ganti URL ini dengan domain Vercel Anda nantinya
-  const baseUrl = 'https://desa-panambangan.vercel.app';
+  const baseUrl = 'https://desa-panambangan.id';
 
   return [
     {
