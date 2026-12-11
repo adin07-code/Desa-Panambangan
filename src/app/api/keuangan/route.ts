@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
-import { supabase } from "@/lib/supabase";
+import { getSupabase } from "@/lib/supabase";
 
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
   try {
+    const supabase = getSupabase();
     const { data, error } = await supabase
       .from('keuangan_konsumsi')
       .select('*')
@@ -38,6 +39,7 @@ export async function PATCH(req: Request) {
     if (pengeluaranKkm !== undefined) updateData.pengeluaranKkm = pengeluaranKkm;
     if (pengeluaranPribadi !== undefined) updateData.pengeluaranPribadi = pengeluaranPribadi;
 
+    const supabase = getSupabase();
     const { data, error } = await supabase
       .from('keuangan_konsumsi')
       .update(updateData)
@@ -65,6 +67,7 @@ export async function DELETE(req: Request) {
       return NextResponse.json({ error: "ID dibutuhkan", success: false }, { status: 400 });
     }
 
+    const supabase = getSupabase();
     const { error } = await supabase
       .from('keuangan_konsumsi')
       .delete()
@@ -91,6 +94,7 @@ export async function PUT(req: Request) {
       return NextResponse.json({ error: "ID dibutuhkan", success: false }, { status: 400 });
     }
 
+    const supabase = getSupabase();
     const { data, error } = await supabase
       .from('keuangan_konsumsi')
       .update(updateData)

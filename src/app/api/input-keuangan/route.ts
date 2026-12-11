@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { supabase } from "@/lib/supabase";
+import { getSupabase } from "@/lib/supabase";
 
 export async function POST(request: Request) {
   try {
@@ -45,6 +45,7 @@ export async function POST(request: Request) {
       );
     }
 
+    const supabase = getSupabase();
     const { error } = await supabase
       .from('keuangan_konsumsi')
       .insert(payloads);
