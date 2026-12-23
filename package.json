@@ -32,6 +32,7 @@
     "typescript": "^5"
   },
   "overrides": {
+    "flatted": "^3.6.1",
     "postcss": "^8.5.35",
     "postcss-selector-parser": ">=6.1.5",
     "sharp": "^0.35.6"
