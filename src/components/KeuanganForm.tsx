@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { Loader2, PlusCircle, CheckCircle2, AlertCircle } from 'lucide-react';
 
 export default function KeuanganForm() {
+  const [pin, setPin] = useState('');
   const [tanggal, setTanggal] = useState('');
   const [siapaBeli, setSiapaBeli] = useState('');
   const [tipe, setTipe] = useState<'Pemasukan' | 'Pengeluaran'>('Pengeluaran');
@@ -125,6 +126,7 @@ export default function KeuanganForm() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'x-kkm-pin': pin.trim(),
         },
         body: JSON.stringify(payloads),
       });
@@ -161,6 +163,18 @@ export default function KeuanganForm() {
           <p className="text-sm font-medium">{status.message}</p>
         </div>
       )}
+
+      <div className="space-y-2">
+        <label className="text-sm font-semibold text-gray-700">PIN Bendahara KKM</label>
+        <input 
+          type="password" 
+          required 
+          placeholder="Masukkan PIN akses input keuangan..."
+          value={pin}
+          onChange={(e) => setPin(e.target.value)}
+          className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#466651] focus:border-transparent outline-none transition-all text-gray-800"
+        />
+      </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-2">

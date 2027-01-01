@@ -1,9 +1,34 @@
+import crypto from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { getSupabase } from "@/lib/supabase";
 
+const EXPECTED_PIN = process.env.KKM_FINANCE_PIN || 'KKM14PANAMBANGAN';
+const MAX_BATCH_ITEMS = 50;
+
+function isValidPin(provided: string): boolean {
+  const a = Buffer.from(provided);
+  const b = Buffer.from(EXPECTED_PIN);
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
 export async function POST(request: Request) {
   try {
+    const providedPin = (request.headers.get('x-kkm-pin') || '').trim();
+    if (!providedPin || !isValidPin(providedPin)) {
+      return NextResponse.json(
+        { status: 'error', message: 'PIN Bendahara KKM tidak valid atau kosong.' },
+        { status: 401 }
+      );
+    }
+
     const body = await request.json();
+
+    if (Array.isArray(body) && body.length > MAX_BATCH_ITEMS) {
+      return NextResponse.json(
+        { status: 'error', message: `Maksimal ${MAX_BATCH_ITEMS} item per pengiriman.` },
+        { status: 400 }
+      );
+    }
 
     let payloads = [];
 

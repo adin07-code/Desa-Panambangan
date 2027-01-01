@@ -23,21 +23,36 @@ export async function GET() {
     // Format yang dihasilkan biasanya "M/D/YYYY" seperti "8/24/2026"
     const todayStr = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Jakarta' }).format(new Date());
 
+    const maskEmail = (raw: string) => {
+      const e = String(raw || "").trim();
+      const at = e.indexOf("@");
+      if (at <= 2) return e ? "***" : "";
+      return e.slice(0, 2) + "***" + e.slice(at);
+    };
+
+    const maskNim = (raw: string) => {
+      const n = String(raw || "").trim();
+      if (n.length <= 4) return n;
+      return n.slice(0, 4) + "***" + n.slice(-2);
+    };
+
     const absensiList = data.map((row: any, index: number) => {
       const ts = row["Timestamp"] || "";
       const datePart = ts.split(" ")[0]; // "8/24/2026"
       
       let nama = row["Nama Lengkap"] || "";
       nama = nama.trim().toLowerCase().split(' ').map((word: string) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+      const rawNim = String(row["NIM"] || "").trim();
       
       return {
         id: index.toString(),
         timestamp: ts,
         datePart: datePart,
         nama_lengkap: nama,
-        nim: row["NIM"] || "",
+        _dedupeKey: rawNim || nama,
+        nim: maskNim(rawNim),
         prodi: row["Prodi"] || "",
-        email: row["Email"] || "",
+        email: maskEmail(row["Email"] || ""),
         receivedAt: ts, // Akan di-parse oleh frontend
       };
     });
@@ -50,9 +65,10 @@ export async function GET() {
     const uniqueAbsensi = [];
     
     for (const item of todaysAbsensi) {
-      if (!seen.has(item.nim)) {
-        seen.add(item.nim);
-        uniqueAbsensi.push(item);
+      if (!seen.has(item._dedupeKey)) {
+        seen.add(item._dedupeKey);
+        const { _dedupeKey, ...safeItem } = item;
+        uniqueAbsensi.push(safeItem);
       }
     }
 
